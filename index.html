@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Nordic Glass Todo</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="canvas">
+      <div class="scene">
+        <div class="glow glow-1"></div>
+        <div class="glow glow-2"></div>
+        <div class="glow glow-3"></div>
+      </div>
+
+      <main class="app-shell">
+        <header class="hero-card">
+          <div>
+            <p class="eyebrow">To Do</p>
+            <h1>Sade bir liste, daha az karmaşa.</h1>
+          </div>
+        </header>
+
+        <section class="control-card">
+          <form id="task-form" class="task-form">
+            <label class="input-group">
+              <span>Görev</span>
+              <input id="task-input" type="text" placeholder="Bir görev yaz..." autocomplete="off" />
+            </label>
+
+            <div class="controls-row">
+              <label class="select-group">
+                <span>Renk</span>
+                <select id="tag-select">
+                  <option value="calm">Sakin</option>
+                  <option value="crisp">Taze</option>
+                  <option value="bright">Aydın</option>
+                  <option value="cozy">Sıcak</option>
+                </select>
+              </label>
+              <button type="submit" class="primary-button">Ekle</button>
+            </div>
+          </form>
+
+          <div class="filter-row">
+            <button type="button" data-filter="all" class="filter-button active">Hepsi</button>
+            <button type="button" data-filter="focus" class="filter-button">Odak</button>
+            <button type="button" data-filter="done" class="filter-button">Tamamlanan</button>
+          </div>
+        </section>
+
+        <section class="status-card">
+          <div class="status-item">
+            <span>Toplam</span>
+            <strong id="count-total">0</strong>
+          </div>
+          <div class="status-item">
+            <span>Odak</span>
+            <strong id="count-focus">0</strong>
+          </div>
+          <div class="status-item">
+            <span>Kalan</span>
+            <strong id="count-remaining">0</strong>
+          </div>
+        </section>
+
+        <section class="list-card">
+          <h2>Görevler</h2>
+          <div id="task-list" class="task-list"></div>
+        </section>
+      </main>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
